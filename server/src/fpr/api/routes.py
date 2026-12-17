@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+from typing import Annotated
 
 from fastapi import APIRouter, File, Form, UploadFile
 from pydantic import ValidationError
@@ -36,17 +37,17 @@ def _parse_options(raw: str | None) -> RecognizeOptions:
 
 
 @router.post("/api/v1/recognize", response_model=RecognizeResponse)
-async def recognize_floorplan(
-    file: UploadFile = File(..., description="平面图图片"),
-    options: str | None = Form(default=None, description="识别参数 JSON 字符串"),
+def recognize_floorplan(
+    file: Annotated[UploadFile, File(description="平面图图片")],
+    options: Annotated[str | None, Form(description="识别参数 JSON 字符串")] = None,
 ) -> RecognizeResponse:
     parsed = _parse_options(options)
-    image_bytes = await file.read()
+    image_bytes = file.file.read()
     if not image_bytes:
         raise ApiError(422, "INVALID_IMAGE", "Uploaded file is empty")
     try:
         return recognize(image_bytes, parsed)
     except ApiError:
         raise
-    except Exception as exc:  # noqa: BLE001
+    except Exception as exc:
         raise ApiError(500, "RECOGNITION_FAILED", str(exc)) from exc

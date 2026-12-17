@@ -14,7 +14,7 @@ class ScaleLine(BaseModel):
 
     p1: tuple[float, float]
     p2: tuple[float, float]
-    actualLengthM: float = Field(gt=0, description="两点间实际长度，单位米")
+    actualLengthM: float = Field(description="两点间实际长度，单位米；<= 0 由管线报 INVALID_SCALE_LINE")
 
 
 class RecognizeOptions(BaseModel):

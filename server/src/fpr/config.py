@@ -30,16 +30,19 @@ class Settings:
     working_max_side_px: int = 2000
     # OCR 预留开关，首版默认关闭
     ocr_enabled: bool = False
+    # 调试中间图输出目录（空 = 不输出），写入 二值化/粗墙区/墙线叠加/外轮廓 图
+    debug_dir: str = ""
     log_level: str = "INFO"
 
     @classmethod
-    def from_env(cls) -> "Settings":
+    def from_env(cls) -> Settings:
         return cls(
             host=os.getenv("FPR_HOST", cls.host),
             port=_int_env("FPR_PORT", cls.port),
             max_image_side_px=_int_env("FPR_MAX_IMAGE_SIDE_PX", cls.max_image_side_px),
             working_max_side_px=_int_env("FPR_WORKING_MAX_SIDE_PX", cls.working_max_side_px),
             ocr_enabled=_bool_env("FPR_OCR_ENABLED", cls.ocr_enabled),
+            debug_dir=os.getenv("FPR_DEBUG_DIR", cls.debug_dir),
             log_level=os.getenv("FPR_LOG_LEVEL", cls.log_level),
         )
 

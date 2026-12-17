@@ -36,7 +36,7 @@ def test_health():
     assert body["version"]
 
 
-def test_recognize_placeholder_no_options():
+def test_recognize_blank_image_no_walls():
     resp = post_recognize(make_image(200, 100))
     assert resp.status_code == 200
     body = resp.json()
@@ -76,6 +76,13 @@ def test_recognize_scale_and_line_ambiguous():
     resp = post_recognize(make_image(100, 100), options=options)
     assert resp.status_code == 400
     assert resp.json()["error"]["code"] == "SCALE_AMBIGUOUS"
+
+
+def test_recognize_scale_line_zero_length():
+    options = '{"scaleLine": {"p1": [0, 0], "p2": [0, 100], "actualLengthM": 0}}'
+    resp = post_recognize(make_image(100, 100), options=options)
+    assert resp.status_code == 422
+    assert resp.json()["error"]["code"] == "INVALID_SCALE_LINE"
 
 
 def test_recognize_scale_line_same_points():

@@ -1,0 +1,20 @@
+# M0 骨架：CPU 版本（无显卡也能跑）
+FROM python:3.12-slim
+
+ARG UV_VERSION=0.10.7
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    FPR_HOST=0.0.0.0 \
+    FPR_PORT=8000
+
+WORKDIR /app
+
+RUN pip install --no-cache-dir "uv==${UV_VERSION}"
+
+COPY pyproject.toml ./
+COPY src ./src
+RUN uv sync --no-dev --extra cpu
+
+EXPOSE 8000
+
+CMD ["uv", "run", "no-sync", "uvicorn", "fpr.main:app", "--host", "0.0.0.0", "--port", "8000"]

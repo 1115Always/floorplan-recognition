@@ -1,0 +1,43 @@
+# 本地数据，严禁提交（含公司图纸与标注），仅保留目录占位
+data/*
+!data/.gitkeep
+!data/*/
+data/*/*
+!data/*/.gitkeep
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.venv-*/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Node
+node_modules/
+dist/
+.vite/
+*.tsbuildinfo
+
+# 模型权重（用脚本下载，不进 git）
+models/
+*.pt
+*.pth
+*.onnx
+*.safetensors
+
+# 本地运行状态（pid / 日志）
+.run/
+
+# 环境
+.env
+.env.local
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
